@@ -3,90 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rijles Evaluatie & WhatsApp App</title>
+  <title>Rijles Evaluatie</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen pb-24">
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-28">
 
   <!-- Header -->
   <header class="bg-indigo-600 text-white p-4 shadow-md sticky top-0 z-30">
     <div class="max-w-2xl mx-auto flex justify-between items-center">
-      <h1 class="text-xl font-bold flex items-center gap-2">
+      <h1 class="text-lg sm:text-xl font-bold flex items-center gap-2">
         <i class="fa-solid fa-car-side"></i> Rijles Evaluatie
       </h1>
-      <button onclick="openStudentModal()" class="bg-indigo-500 hover:bg-indigo-700 text-white text-xs px-3 py-2 rounded-lg font-medium transition flex items-center gap-1">
-        <i class="fa-solid fa-users"></i> Cursisten
+      <button onclick="openStudentModal()" class="bg-indigo-500 hover:bg-indigo-700 text-white text-xs px-3.5 py-2 rounded-xl font-semibold transition flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-users"></i> Mijn Cursisten
       </button>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto p-4 space-y-6">
+  <main class="max-w-2xl mx-auto p-4 space-y-5">
 
     <!-- Cursist & Datum selectie -->
-    <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
-      <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Les Gegevens</h2>
+    <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Les Gegevens</h2>
+        <span class="text-xs font-medium text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">17 Onderdelen</span>
+      </div>
       
       <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1">Selecteer of voer cursist in</label>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Kies opgeslagen cursist</label>
         <div class="flex gap-2">
-          <select id="studentSelect" onchange="onStudentSelect()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5">
-            <option value="">-- Kies opgeslagen cursist --</option>
+          <select id="studentSelect" onchange="onStudentSelect()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <option value="">-- Selecteer cursist --</option>
           </select>
-          <button onclick="openAddStudentModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2.5 rounded-lg text-sm font-medium">
+          <button onclick="openAddStudentModal()" title="Nieuwe cursist opslaan" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium transition shadow-sm">
             <i class="fa-solid fa-user-plus"></i>
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Naam Cursist</label>
-          <input type="text" id="studentName" placeholder="Bijv. Jan Jansen" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Naam Cursist *</label>
+          <input type="text" id="studentName" placeholder="Bijv. Jan Jansen" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Telefoonnummer (Optioneel)</label>
-          <input type="tel" id="studentPhone" placeholder="0612345678" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Telefoonnummer (Optioneel)</label>
+          <input type="tel" id="studentPhone" placeholder="0612345678" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
         </div>
       </div>
 
       <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1">Datum van de les</label>
-        <input type="date" id="lessonDate" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Datum van de les</label>
+        <input type="date" id="lessonDate" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
       </div>
     </section>
 
-    <!-- Zoekbalk & Filters -->
-    <div class="sticky top-16 z-20 bg-slate-100 py-2 space-y-2">
+    <!-- Zoekbalk -->
+    <div class="sticky top-16 z-20 bg-slate-100/95 backdrop-blur py-1.5">
       <div class="relative">
-        <input type="text" id="searchInput" oninput="filterModules()" placeholder="Zoek op onderdeel (bijv. parkeren, hellingproef)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="text" id="searchInput" oninput="filterItems()" placeholder="Zoek op onderdeel (bijv. parkeren, hellingproef)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-      </div>
-      
-      <!-- Module Tabs -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-xs">
-        <button onclick="filterModuleTab('all')" class="mod-tab active bg-indigo-600 text-white px-3 py-1.5 rounded-full font-medium whitespace-nowrap shadow-sm">Alles</button>
-        <button onclick="filterModuleTab('mod1')" class="mod-tab bg-white text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full font-medium whitespace-nowrap shadow-sm">Module 1</button>
-        <button onclick="filterModuleTab('mod2')" class="mod-tab bg-white text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full font-medium whitespace-nowrap shadow-sm">Module 2</button>
-        <button onclick="filterModuleTab('mod3')" class="mod-tab bg-white text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full font-medium whitespace-nowrap shadow-sm">Module 3</button>
-        <button onclick="filterModuleTab('mod4')" class="mod-tab bg-white text-slate-600 border border-slate-200 px-3 py-1.5 rounded-full font-medium whitespace-nowrap shadow-sm">Module 4</button>
       </div>
     </div>
 
-    <!-- Modules Container -->
-    <div id="modulesContainer" class="space-y-6"></div>
+    <!-- Compacte lijst met 17 onderdelen -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+        <h2 class="font-bold text-sm text-indigo-950 flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-indigo-600"></i> Lesonderdelen
+        </h2>
+        <span id="ratedCounter" class="text-xs font-semibold text-slate-500">0 / 17 ingevuld</span>
+      </div>
+      <div id="itemsContainer" class="divide-y divide-slate-100">
+        <!-- Dynamisch gevuld via JS -->
+      </div>
+    </section>
 
     <!-- Algemene Opmerkingen -->
-    <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-2">
-      <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-        <i class="fa-regular fa-comment-dots text-indigo-600"></i> Algemene Opmerking / Conclusie
+    <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 space-y-2">
+      <h2 class="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+        <i class="fa-regular fa-comment-dots text-indigo-600 text-sm"></i> Algemene Opmerking / Conclusie
       </h2>
-      <textarea id="generalNote" rows="3" placeholder="Typ hier de algemene feedback voor de cursist..." class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5"></textarea>
+      <textarea id="generalNote" rows="3" placeholder="Typ hier de algemene feedback of focus voor de volgende les..." class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
     </section>
 
   </main>
@@ -94,26 +96,26 @@
   <!-- Sticky Bottom Bar met Verzenden -->
   <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 p-3 z-30 shadow-lg">
     <div class="max-w-2xl mx-auto flex gap-3">
-      <button onclick="resetForm()" class="px-4 py-3 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-xl font-medium text-sm flex items-center justify-center gap-1 transition">
+      <button onclick="openResetModal()" class="px-4 py-3 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition">
         <i class="fa-solid fa-rotate-left"></i> Reset
       </button>
-      <button onclick="sendWhatsApp()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
-        <i class="fa-brands fa-whatsapp text-lg"></i> Verstuur via WhatsApp
+      <button onclick="sendWhatsApp()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
+        <i class="fa-brands fa-whatsapp text-xl"></i> Verstuur via WhatsApp
       </button>
     </div>
   </div>
 
   <!-- Modal voor Cursisten Beheer -->
   <div id="studentModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl w-full max-w-md p-6 space-y-4 max-h-[85vh] flex flex-col">
-      <div class="flex justify-between items-center border-b pb-3">
+    <div class="bg-white rounded-2xl w-full max-w-md p-6 space-y-4 max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
         <h3 class="text-lg font-bold text-slate-800">Mijn Cursisten</h3>
-        <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-600">
+        <button onclick="closeStudentModal()" class="text-slate-400 hover:text-slate-600 p-1">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
-      <div id="studentList" class="flex-1 overflow-y-auto space-y-2 py-2"></div>
-      <button onclick="openAddStudentModal()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium text-sm flex items-center justify-center gap-2">
+      <div id="studentList" class="flex-1 overflow-y-auto space-y-2 py-1"></div>
+      <button onclick="openAddStudentModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition">
         <i class="fa-solid fa-plus"></i> Nieuwe Cursist Toevoegen
       </button>
     </div>
@@ -121,236 +123,156 @@
 
   <!-- Modal voor Cursist Toevoegen -->
   <div id="addStudentModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl w-full max-w-md p-6 space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
+    <div class="bg-white rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
         <h3 class="text-lg font-bold text-slate-800">Cursist Toevoegen</h3>
-        <button onclick="closeAddStudentModal()" class="text-slate-400 hover:text-slate-600">
+        <button onclick="closeAddStudentModal()" class="text-slate-400 hover:text-slate-600 p-1">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Naam *</label>
-          <input type="text" id="newStudentName" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Naam *</label>
+          <input type="text" id="newStudentName" placeholder="Bijv. Lisa de Vries" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">Telefoonnummer (bijv. 0612345678)</label>
-          <input type="tel" id="newStudentPhone" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg p-2.5">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Telefoonnummer (optioneel, bijv. 0612345678)</label>
+          <input type="tel" id="newStudentPhone" placeholder="0612345678" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
         </div>
       </div>
       <div class="flex gap-2 justify-end pt-2">
-        <button onclick="closeAddStudentModal()" class="px-4 py-2 bg-slate-100 text-slate-600 text-sm font-medium rounded-lg">Annuleren</button>
-        <button onclick="saveNewStudent()" class="px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg">Opslaan</button>
+        <button onclick="closeAddStudentModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">Annuleren</button>
+        <button onclick="saveNewStudent()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition">Opslaan</button>
       </div>
     </div>
   </div>
 
+  <!-- Bevestigingsmodal voor Reset -->
+  <div id="resetModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
+      <h3 class="text-lg font-bold text-slate-800">Formulier wissen?</h3>
+      <p class="text-sm text-slate-600">Weet je zeker dat je alle ingevulde cijfers en opmerkingen wilt leegmaken voor een nieuwe les?</p>
+      <div class="flex gap-2 justify-end pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Annuleren</button>
+        <button onclick="confirmReset()" class="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl">Ja, wissen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Melding -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none flex items-center gap-2 text-xs sm:text-sm z-50">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText">Melding</span>
+  </div>
+
   <script>
-    // Alle 47 lesonderdelen verdeeld per module
-    const modulesData = [
-      {
-        id: "mod1",
-        title: "Module 1: Voertuigbediening & Basishandelingen",
-        items: [
-          " 1. controle buiten de auto",
-          " 2. controle in de auto",
-          " 3. instappen",
-          " 4. uitstappen",
-          " 5. zithouding",
-          " 6. stuurhouding",
-          " 7. afstellen spiegels",
-          " 8. starten en afzetten",
-          " 9. gas geven",
-          " 10. scan",
-          " 11. sturen",
-          " 12. positie",
-          " 13. remmen",
-          " 14. ontkoppelen",
-          " 15. stoppen",
-          " 16. koppelen",
-          " 17. schakelen",
-          " 18. technische wijze wegrijden"
-        ]
-      },
-      {
-        id: "mod2",
-        title: "Module 2: Eenvoudige Verkeerssituaties & Bijzondere Verrichtingen",
-        items: [
-          " 19. wegrijden en stoppen",
-          " 20. volgafstand",
-          " 21. ruimtekussen",
-          " 22. tegemoetkomen",
-          " 23. ingehaald worden",
-          " 24. kruispunten",
-          " 25. afslaan",
-          " 26. hellingproef",
-          " 27a. achteruitrijden (rechte lijn)",
-          " 27b. achteruitrijden (aangegeven bocht)",
-          " 28. parkeren",
-          " 28a. vooruit in file",
-          " 28b. achteruit in file",
-          " 28c. vooruit in file (helling)",
-          " 28d. achteruit in file (helling)",
-          " 28e. vooruit in vak (helling)",
-          " 28f. achteruit in vak (helling)",
-          " 28g. vooruit in vak (schuin / haaks)",
-          " 28h. achteruit in vak (schuin / haaks)",
-          " 29a. omkeren (halve draai)",
-          " 29b. omkeren (d.m.v. steken)"
-        ]
-      },
-      {
-        id: "mod3",
-        title: "Module 3: Complexe Verkeerssituaties",
-        items: [
-          " 30. rijstrook wisselen / zijdelings verplaatsen",
-          " 31. voorbijgaan",
-          " 32. inhalen",
-          " 33. invoegen",
-          " 34. uitrijden (uitvoegen)",
-          " 35. rotondes",
-          " 36. erven",
-          " 37. spoorwegovergang",
-          " 38. voetgangersoversteekplaats (VOP)",
-          " 39. tram- en bushalte"
-        ]
-      },
-      {
-        id: "mod4",
-        title: "Module 4: Zelfstandige & Verantwoorde Verkeersdeelname",
-        items: [
-          " 40. moeilijke omstandigheden",
-          " 41. ritvoorbereiding",
-          " 42. specifieke omstandigheden",
-          " 43. milieuverantwoord rijden",
-          " 44. defensief rijden",
-          " 45. aangepast en besluitvaardig rijden",
-          " 46. mentaliteit en verantwoordelijkheid",
-          " 47. navigatie"
-        ]
-      }
+    // Exacte compacte lijst van 17 lesonderdelen
+    const lessonItems = [
+      "1. Afstellen stoel spiegels",
+      "2. Voertuig beheersing (remmen, schakelen, koppelen)",
+      "3. Wegrijden en stoppen",
+      "4. Volg afstand (afstand houden)",
+      "5. Positie op de weg en rijstrook keuze",
+      "6. Kruispunten (zelfstandig oplossen)",
+      "7. Afslaan (naar links of rechts)",
+      "8. Zijdelings verplaatsen",
+      "9. Bocht achteruit rijden",
+      "10. Recht achteruit rijden",
+      "11. File parkeren vooruit / achteruit",
+      "12. Vooruit parkeren / Achteruit parkeren",
+      "13. Omkeren door steken of halvedraai",
+      "14. Hellingproef",
+      "15. Bijzondere weggedeelte (rotondes, in en uitritten)",
+      "16. In en uitvoegen (autoweg, autosnelweg)",
+      "17. Zelfstandig route rijden (op borden of navigatie)"
     ];
 
     let students = JSON.parse(localStorage.getItem("rijles_students") || "[]");
-    let currentModuleFilter = "all";
 
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("lessonDate").valueAsDate = new Date();
-      renderModules();
+      renderItems();
       updateStudentSelect();
     });
 
-    function renderModules() {
-      const container = document.getElementById("modulesContainer");
-      container.innerHTML = "";
-
-      modulesData.forEach((mod) => {
-        const modSection = document.createElement("section");
-        modSection.className = `module-section bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden ${mod.id}`;
-        
-        let itemsHtml = mod.items.map((item, idx) => {
-          const itemKey = item.toLowerCase().replace(/[^a-z0-9]/g, "_");
-          return `
-            <div class="item-card p-3 border-b border-slate-100 last:border-b-0 space-y-2" data-name="${item.toLowerCase()}">
-              <div class="flex justify-between items-center gap-2">
-                <span class="text-xs font-semibold text-slate-800">${item}</span>
-                <div class="flex items-center gap-1">
-                  <select id="score_${itemKey}" class="bg-slate-100 border border-slate-300 text-xs font-semibold rounded-lg p-1.5 focus:ring-indigo-500">
-                    <option value="">- Score -</option>
-                    <option value="1 (Slecht)">1 - Slecht</option>
-                    <option value="2 (Matig)">2 - Matig</option>
-                    <option value="3 (Voldoende)">3 - Voldoende</option>
-                    <option value="4 (Goed)">4 - Goed</option>
-                    <option value="5 (Uitstekend)">5 - Uitstekend</option>
-                  </select>
-                </div>
-              </div>
-              <input type="text" id="note_${itemKey}" placeholder="Opmerking toevoegen..." class="w-full bg-slate-50 border border-slate-200 text-xs rounded-lg p-2">
+    // Render de 17 lesonderdelen
+    function renderItems() {
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = lessonItems.map((item, index) => {
+        return `
+          <div class="item-card p-3.5 sm:p-4 space-y-2.5 transition hover:bg-slate-50/60" data-name="${item.toLowerCase()}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-slate-800 leading-snug">${item}</span>
+              <select id="score_${index}" onchange="updateCounter()" class="bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none self-start sm:self-auto min-w-[145px]">
+                <option value="">-- Kies score --</option>
+                <option value="1 (Onvoldoende)">1 - Onvoldoende</option>
+                <option value="2 (Matig)">2 - Matig</option>
+                <option value="3 (Voldoende)">3 - Voldoende</option>
+                <option value="4 (Goed)">4 - Goed</option>
+                <option value="5 (Uitstekend)">5 - Uitstekend</option>
+              </select>
             </div>
-          `;
-        }).join("");
-
-        modSection.innerHTML = `
-          <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 font-semibold text-sm text-indigo-900 flex justify-between items-center">
-            <span>${mod.title}</span>
-            <span class="text-xs font-normal text-slate-500">${mod.items.length} onderdelen</span>
-          </div>
-          <div class="divide-y divide-slate-100">
-            ${itemsHtml}
+            <input type="text" id="note_${index}" oninput="updateCounter()" placeholder="Opmerking bij onderdeel ${index + 1}..." class="w-full bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded-xl px-3 py-2 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
           </div>
         `;
-        container.appendChild(modSection);
-      });
+      }).join("");
     }
 
-    function filterModules() {
+    // Zoekfilter
+    function filterItems() {
       const query = document.getElementById("searchInput").value.toLowerCase();
       document.querySelectorAll(".item-card").forEach((card) => {
         const name = card.getAttribute("data-name");
-        if (name.includes(query)) {
-          card.classList.remove("hidden");
-        } else {
-          card.classList.add("hidden");
-        }
+        card.classList.toggle("hidden", !name.includes(query));
       });
     }
 
-    function filterModuleTab(modId) {
-      currentModuleFilter = modId;
-      document.querySelectorAll(".mod-tab").forEach(b => {
-        b.classList.remove("bg-indigo-600", "text-white");
-        b.classList.add("bg-white", "text-slate-600");
+    // Teller voor ingevulde onderdelen
+    function updateCounter() {
+      let count = 0;
+      lessonItems.forEach((_, index) => {
+        const score = document.getElementById(`score_${index}`).value;
+        const note = document.getElementById(`note_${index}`).value.trim();
+        if (score || note) count++;
       });
-      event.target.classList.remove("bg-white", "text-slate-600");
-      event.target.classList.add("bg-indigo-600", "text-white");
-
-      document.querySelectorAll(".module-section").forEach((sec) => {
-        if (modId === "all" || sec.classList.contains(modId)) {
-          sec.classList.remove("hidden");
-        } else {
-          sec.classList.add("hidden");
-        }
-      });
+      document.getElementById("ratedCounter").innerText = `${count} / ${lessonItems.length} ingevuld`;
     }
 
-    // WhatsApp Logica
+    // WhatsApp Bericht genereren en openen
     function sendWhatsApp() {
       const name = document.getElementById("studentName").value.trim();
       let phone = document.getElementById("studentPhone").value.trim().replace(/[^0-9]/g, "");
-      const date = document.getElementById("lessonDate").value;
+      const rawDate = document.getElementById("lessonDate").value;
       const genNote = document.getElementById("generalNote").value.trim();
+
+      let formattedDate = rawDate;
+      if (rawDate) {
+        const [y, m, d] = rawDate.split("-");
+        formattedDate = `${d}-${m}-${y}`;
+      }
 
       let text = `🚗 *Rijles Evaluatie*\n`;
       if (name) text += `👤 *Cursist:* ${name}\n`;
-      if (date) text += `📅 *Datum:* ${date}\n`;
+      if (formattedDate) text += `📅 *Datum:* ${formattedDate}\n`;
       text += `-----------------------------------\n\n`;
 
       let hasEvaluations = false;
 
-      modulesData.forEach((mod) => {
-        let modHasScores = false;
-        let modText = `📌 *${mod.title}*\n`;
+      lessonItems.forEach((item, index) => {
+        const score = document.getElementById(`score_${index}`).value;
+        const note = document.getElementById(`note_${index}`).value.trim();
 
-        mod.items.forEach((item) => {
-          const itemKey = item.toLowerCase().replace(/[^a-z0-9]/g, "_");
-          const score = document.getElementById(`score_${itemKey}`).value;
-          const note = document.getElementById(`note_${itemKey}`).value.trim();
-
-          if (score || note) {
-            hasEvaluations = true;
-            modHasScores = true;
-            modText += `• *${item}*: ${score || 'Beoordeeld'}\n`;
-            if (note) modText += `  └ _Opmerking:_ ${note}\n`;
-          }
-        });
-
-        if (modHasScores) {
-          text += modText + `\n`;
+        if (score || note) {
+          hasEvaluations = true;
+          text += `• *${item}*\n`;
+          if (score) text += `  Score: *${score}*\n`;
+          if (note) text += `  └ _Opmerking:_ ${note}\n`;
+          text += `\n`;
         }
       });
 
-      if (!hasEvaluations) {
-        alert("Vul A.U.B. voor minimaal één onderdeel een score of opmerking in.");
+      if (!hasEvaluations && !genNote) {
+        showToast("Vul eerst minimaal één onderdeel of opmerking in.", true);
         return;
       }
 
@@ -367,13 +289,9 @@
       }
 
       const encodedText = encodeURIComponent(text);
-      let waUrl = "";
-
-      if (phone) {
-        waUrl = `https://wa.me/${phone}?text=${encodedText}`;
-      } else {
-        waUrl = `https://wa.me/?text=${encodedText}`;
-      }
+      const waUrl = phone
+        ? `https://wa.me/${phone}?text=${encodedText}`
+        : `https://wa.me/?text=${encodedText}`;
 
       window.open(waUrl, "_blank");
     }
@@ -381,9 +299,9 @@
     // Cursistenbeheer logica
     function updateStudentSelect() {
       const select = document.getElementById("studentSelect");
-      select.innerHTML = `<option value="">-- Kies opgeslagen cursist --</option>`;
+      select.innerHTML = `<option value="">-- Selecteer cursist --</option>`;
       students.forEach((s, idx) => {
-        select.innerHTML += `<option value="${idx}">${s.name} ${s.phone ? '(' + s.phone + ')' : ''}</option>`;
+        select.innerHTML += `<option value="${idx}">${s.name}${s.phone ? ' (' + s.phone + ')' : ''}</option>`;
       });
     }
 
@@ -397,23 +315,20 @@
 
     function openStudentModal() {
       const list = document.getElementById("studentList");
-      list.innerHTML = "";
       if (students.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Nog geen cursisten opgeslagen.</p>`;
+        list.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">Nog geen cursisten opgeslagen.</p>`;
       } else {
-        students.forEach((s, idx) => {
-          list.innerHTML += `
-            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <div>
-                <p class="font-semibold text-slate-800 text-sm">${s.name}</p>
-                <p class="text-xs text-slate-500">${s.phone || 'Geen telefoonnummer'}</p>
-              </div>
-              <button onclick="deleteStudent(${idx})" class="text-rose-500 hover:text-rose-700 p-2">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
+        list.innerHTML = students.map((s, idx) => `
+          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">${s.name}</p>
+              <p class="text-xs text-slate-500">${s.phone || 'Geen telefoonnummer'}</p>
             </div>
-          `;
-        });
+            <button onclick="deleteStudent(${idx})" title="Verwijderen" class="text-rose-500 hover:text-rose-700 p-2 rounded-lg hover:bg-rose-50 transition">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `).join("");
       }
       document.getElementById("studentModal").classList.remove("hidden");
     }
@@ -423,8 +338,8 @@
     }
 
     function openAddStudentModal() {
-      document.getElementById("newStudentName").value = "";
-      document.getElementById("newStudentPhone").value = "";
+      document.getElementById("newStudentName").value = document.getElementById("studentName").value.trim();
+      document.getElementById("newStudentPhone").value = document.getElementById("studentPhone").value.trim();
       document.getElementById("addStudentModal").classList.remove("hidden");
     }
 
@@ -437,43 +352,75 @@
       const phone = document.getElementById("newStudentPhone").value.trim();
 
       if (!name) {
-        alert("Vul minimaal een naam in.");
+        showToast("Vul minimaal een naam in.", true);
         return;
       }
 
       students.push({ name, phone });
       localStorage.setItem("rijles_students", JSON.stringify(students));
       updateStudentSelect();
+      
+      // Direct selecteren in hoofdformulier
+      document.getElementById("studentSelect").value = students.length - 1;
+      document.getElementById("studentName").value = name;
+      document.getElementById("studentPhone").value = phone;
+
       closeAddStudentModal();
-      openStudentModal();
+      closeStudentModal();
+      showToast("Cursist opgeslagen!");
     }
 
     function deleteStudent(idx) {
-      if (confirm("Weet je zeker dat je deze cursist wilt verwijderen?")) {
-        students.splice(idx, 1);
-        localStorage.setItem("rijles_students", JSON.stringify(students));
-        updateStudentSelect();
-        openStudentModal();
-      }
+      students.splice(idx, 1);
+      localStorage.setItem("rijles_students", JSON.stringify(students));
+      updateStudentSelect();
+      openStudentModal();
+      showToast("Cursist verwijderd");
     }
 
-    function resetForm() {
-      if (confirm("Weet je zeker dat je alle ingevulde velden wilt wissen?")) {
-        document.getElementById("studentName").value = "";
-        document.getElementById("studentPhone").value = "";
-        document.getElementById("studentSelect").value = "";
-        document.getElementById("generalNote").value = "";
-        document.getElementById("searchInput").value = "";
-        
-        modulesData.forEach((mod) => {
-          mod.items.forEach((item) => {
-            const itemKey = item.toLowerCase().replace(/[^a-z0-9]/g, "_");
-            document.getElementById(`score_${itemKey}`).value = "";
-            document.getElementById(`note_${itemKey}`).value = "";
-          });
-        });
-        filterModules();
-      }
+    // Reset modal logica
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentPhone").value = "";
+      document.getElementById("studentSelect").value = "";
+      document.getElementById("generalNote").value = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("lessonDate").valueAsDate = new Date();
+
+      lessonItems.forEach((_, index) => {
+        document.getElementById(`score_${index}`).value = "";
+        document.getElementById(`note_${index}`).value = "";
+      });
+
+      filterItems();
+      updateCounter();
+      closeResetModal();
+      showToast("Formulier is gewist");
+    }
+
+    // Toast notificatie
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      const toastIcon = document.getElementById("toastIcon");
+
+      toastText.innerText = message;
+      toastIcon.className = isError
+        ? "fa-solid fa-circle-exclamation text-rose-400"
+        : "fa-solid fa-circle-check text-emerald-400";
+
+      toast.classList.remove("opacity-0");
+      setTimeout(() => {
+        toast.classList.add("opacity-0");
+      }, 3000);
     }
   </script>
 </body>
